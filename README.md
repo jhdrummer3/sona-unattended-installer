@@ -12,7 +12,7 @@ the newest Sona, with the newest Linda.
 ## Download
 
 The disc is on the Releases page, named sona-unattended-....iso, about
-2 gigabytes. Write it to a USB stick of 4 gigabytes or more. Everything on
+1.6 gigabytes. Write it to a USB stick of 4 gigabytes or more. Everything on
 the stick is erased.
 
 On Linux:
