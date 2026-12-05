@@ -51,5 +51,7 @@ in
   specialisation.questions.configuration = {
     isoImage.appendToMenuLabel = lib.mkOverride 30 " Sona, with questions";
     boot.kernelParams = [ "sona.questions" ];
+    # Without this, Fenrir would greet with "no questions" here too.
+    services.getty.greetingLine = lib.mkOverride 30 "Sona installer, with questions.";
   };
 }
