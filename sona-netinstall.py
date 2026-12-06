@@ -26,7 +26,8 @@
 #
 # No questions. Started with --unattended (the first boot menu entry
 # does), it installs with no questions, for someone who wants to start it
-# and walk away. It takes the voice the
+# and walk away. It speaks through every sound card at once, as nobody
+# can be asked which one has the speakers. It takes the voice the
 # installer starts with, the wired network, the time zone the internet
 # address is in, a US keyboard, the computer name "sona" and an account
 # "sona" whose password is also "sona", all of which Sona Manager can
@@ -320,6 +321,60 @@ def volume(change):
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     m = re.search(r"(\d+)%", out(["pactl", "get-sink-volume", "@DEFAULT_SINK@"]))
     print(f"Volume {m.group(1)} percent." if m else "Volume changed.")
+
+
+# The same rule as Sona's own sound chooser (sona-sound): a sound card
+# quieter than this is turned up to LOUD. A new card starts at 40 percent,
+# which is hard to hear on a laptop's speakers.
+QUIET_BELOW = 50
+LOUD = "70%"
+# No questions: the sound card made of all the others (see every_card).
+EVERY_CARD = "sona_every_card"
+
+
+def settled_sinks(longest=10):
+    """The sound cards, once the list has stopped changing: a monitor's
+    HDMI sound can turn up a few seconds after the rest."""
+    end, last, same = time.monotonic() + longest, None, 0
+    while time.monotonic() < end:
+        now = sinks()
+        same = same + 1 if now and now == last else 0
+        if same >= 3:
+            break
+        last = now
+        time.sleep(1)
+    return sinks()
+
+
+def loud_enough():
+    """Every sound card unmuted, and turned up if it is too quiet to hear."""
+    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    for name, _ in sinks():
+        if name == EVERY_CARD:
+            continue
+        run(["pactl", "set-sink-mute", name, "0"], check=False, **quiet)
+        m = re.search(r"(\d+)%", out(["pactl", "get-sink-volume", name]))
+        if m and int(m.group(1)) < QUIET_BELOW:
+            run(["pactl", "set-sink-volume", name, LOUD], check=False, **quiet)
+
+
+def every_card():
+    """No questions, so nobody can choose a sound card. With more than one,
+    speech plays through all of them at once, so it is heard whichever one
+    has the speakers: a computer may pick a monitor's HDMI sound, which is
+    often silent."""
+    cards = [name for name, _ in settled_sinks() if name != EVERY_CARD]
+    loud_enough()
+    if len(cards) < 2:
+        return
+    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    run(["pactl", "load-module", "module-combine-sink",
+         f"sink_name={EVERY_CARD}", "slaves=" + ",".join(cards)],
+        check=False, **quiet)
+    if any(name == EVERY_CARD for name, _ in sinks()):
+        run(["pactl", "set-sink-mute", EVERY_CARD, "0"], check=False, **quiet)
+        run(["pactl", "set-sink-volume", EVERY_CARD, "100%"], check=False, **quiet)
+        use_card(EVERY_CARD)
 
 
 def pick_sound():
@@ -1039,6 +1094,9 @@ def main():
     UNATTENDED = "--unattended" in args
 
     if UNATTENDED:
+        # Before the welcome, so the welcome is heard on whichever sound
+        # card has the speakers.
+        every_card()
         banner("Welcome to the Sona network installer, with no questions")
         print("This installs Sona onto this computer over the internet, and erases")
         print("its disk. It asks nothing, unless it must: about Wi-Fi when there is")
@@ -1055,6 +1113,7 @@ def main():
     else:
         # The sound card comes before the welcome: whoever could not hear the
         # first card hears the welcome once they have found one they can.
+        loud_enough()
         pick_sound()
 
         banner("Welcome to the Sona network installer")

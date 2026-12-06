@@ -38,6 +38,9 @@ The boot menu has two entries:
 
 ## What it sets up with no questions
 
+- Sound: it speaks through every sound card at once (the speakers, a
+  monitor's HDMI sound, a USB headset), so you hear it whichever one has
+  the speakers. Any card below half volume is turned up to 70 percent.
 - Voice: OpenEVV, the same voice as Linda.
 - Network: the network cable. It waits up to two minutes for one. With
   no cable it has to ask about Wi-Fi, as it can't guess the password.
