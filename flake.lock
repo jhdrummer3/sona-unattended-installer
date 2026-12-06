@@ -3,11 +3,11 @@
     "github-notifier": {
       "flake": false,
       "locked": {
-        "lastModified": 1796333143,
-        "narHash": "sha256-dWhkB/pKoK0XfXolqy5QScefmfgvdl4KsY8BV+i52xw=",
+        "lastModified": 1796442896,
+        "narHash": "sha256-g0zh+L0xsjJ8L9vacTK1nn3BhLthk6WM14rOP6QBX8Q=",
         "owner": "chasecichorz",
         "repo": "github-notifier",
-        "rev": "4bdc3ff646bad757a10816fe63e9ecf52ca8e38b",
+        "rev": "e5831067a790f66a738a71e86067b59c6a483ac8",
         "type": "github"
       },
       "original": {
@@ -24,11 +24,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796067365,
-        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+        "lastModified": 1796442867,
+        "narHash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "475da2fb56cd614867ca5609822d0423463df245",
+        "rev": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
         "type": "github"
       },
       "original": {
@@ -47,11 +47,11 @@
         "openevv": "openevv"
       },
       "locked": {
-        "lastModified": 1796495861,
-        "narHash": "sha256-f1iB86gYFEmMEy7ef9M984YdBdSn/ArviXZ4V897BK4=",
+        "lastModified": 1796499448,
+        "narHash": "sha256-zpvv/pG7l/7FYKAP3Q0kegvSeNy7TbeUu6DSWx+EjKs=",
         "owner": "getlinda",
         "repo": "linda",
-        "rev": "1dc98bb40ff0170fe3648fc240ff7e1182edd9d1",
+        "rev": "b835dd3826ac1c86213134ec33013b93fcbd1651",
         "type": "github"
       },
       "original": {
@@ -160,11 +160,11 @@
     "postroom": {
       "flake": false,
       "locked": {
-        "lastModified": 1796326102,
-        "narHash": "sha256-GOFdyTIe6fXKr/MqyLNRx/pzfwa6mgFZ8q2G1BHBrTM=",
+        "lastModified": 1796420125,
+        "narHash": "sha256-hDziMEBy9F0lGUPC9QxqZkze6lIrJ8mq8jTXJroBuuo=",
         "owner": "chasecichorz",
         "repo": "postroom",
-        "rev": "451cdcfc0d6610e8721a903fbe80e2c4b29d8485",
+        "rev": "672b8cb192be45ff15b931186f887348c52151ba",
         "type": "github"
       },
       "original": {
@@ -188,11 +188,11 @@
         "station": "station"
       },
       "locked": {
-        "lastModified": 1796499375,
-        "narHash": "sha256-tnKLx6TLLbzFKojeWvbAJCiQ1Gg7h0f83V7D7EIZn38=",
+        "lastModified": 1796539500,
+        "narHash": "sha256-3NG3TnGLhXJFrZwGK2u7KHFb6/Iq3TM/EL7GrqsReC8=",
         "owner": "chasecichorz",
         "repo": "Sona",
-        "rev": "38e839dff9765c8b9ed15048dc3a70f176fe3fb8",
+        "rev": "bdac1d6cdaa1c63726d57b28c50684651d0635a5",
         "type": "github"
       },
       "original": {
